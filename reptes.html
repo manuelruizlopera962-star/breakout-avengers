@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ca-valencia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reptes digitals dels Venjadors</title>
+<meta name="claude:search" content="Joc educatiu en valencià per a 4t de Primària amb quatre reptes de llengua: sinònims i antònims, classes de paraules i estructura del conte, missatges amb buits i pergamins sobre síl·labes, ortografia i fonts fiables. Cada repte superat dona un codi per a un breakout de superherois. Inclou una vista per al docent amb solucions i codis QR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#0d1326);--card:light-dark(#ffffff,#18213d);--ink:light-dark(#141a2e,#eef1fa);--muted:light-dark(#5b6275,#aab3cc);--navy:#10182e;--gold:#f2c230;--red:#d93a3a;--ok:#1f9d55;--line:light-dark(#d9d4c7,#2d3a63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Bangers,Impact,sans-serif;letter-spacing:.04em;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid transparent;padding:.55em 1.1em;font-weight:800}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input{font:inherit;font-size:18px;min-height:44px;padding:.4em .7em;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.btn{background:var(--gold);color:#141a2e}.btn2{background:transparent;border-color:var(--line);color:var(--ink)}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.view{display:none}.view.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff;border-bottom:6px solid var(--gold)}
+header .wrap{display:flex;align-items:center;gap:14px;padding-block:12px}
+header h1{font-size:30px;flex:1}
+header a{color:var(--gold);font-weight:800;text-decoration:none;white-space:nowrap}
+</style>
+<header><div class="wrap"><h1>Reptes digitals dels Venjadors</h1><a href="#inici" id="homeLink">Tots els reptes</a></div></header>
+
+<!-- INICI -->
+<style>
+.hero{background:var(--navy);color:#fff;padding:28px 0 36px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h2{font-size:48px;color:var(--gold)}
+.hero p{color:#d6dcf0;max-width:60ch}
+.gems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.gem{display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;text-decoration:none;color:var(--ink)}
+.gem:hover{border-color:var(--gold)}
+.gem svg{flex:none}
+.gem b{display:block;font-family:Bangers,Impact,sans-serif;font-size:25px;font-weight:400;letter-spacing:.04em}
+.gem span{color:var(--muted);font-size:15px}
+.glove{width:100%;max-width:340px;justify-self:center}
+@media(max-width:700px){.hero .wrap,.gems{grid-template-columns:minmax(0,1fr)}.hero h2{font-size:38px}.glove{max-width:220px}}
+.teach{margin-top:18px;font-size:15px;color:var(--muted)}
+.teach a{color:var(--ink)}
+</style>
+<section class="view" id="v-inici">
+<div class="hero"><div class="wrap">
+<div><h2>Thanos ha bloquejat els sistemes</h2>
+<p>Cada repte superat vos dona un codi. Introduïu-lo en el guantelet de l'ordinador del docent per a recuperar la gemma. Treballeu en equip: un Venjador de veritat no és qui acaba primer, sinó qui ajuda el seu equip.</p></div>
+<svg class="glove" viewBox="0 0 200 200" aria-hidden="true">
+<path d="M58 190 L58 108 Q50 60 62 52 Q74 46 78 60 L80 40 Q84 26 96 28 Q106 30 106 44 L108 34 Q112 22 124 24 Q134 28 132 42 L134 50 Q140 40 150 44 Q160 50 156 66 L150 120 Q148 150 140 160 L140 190 Z" fill="#d9a520" stroke="#141a2e" stroke-width="5" stroke-linejoin="round"/>
+<g stroke="#141a2e" stroke-width="3"><circle cx="70" cy="70" r="8" fill="#2f6fd6"/><circle cx="93" cy="50" r="8" fill="#d93a3a"/><circle cx="120" cy="46" r="8" fill="#9b4fe0"/><circle cx="146" cy="64" r="8" fill="#f2a830"/><circle cx="104" cy="118" r="17" fill="#f2c230"/><circle cx="90" cy="160" r="8" fill="#1f9d55"/></g>
+<path d="M58 140 L140 140" stroke="#141a2e" stroke-width="4"/></svg>
+</div></div>
+<div class="wrap">
+<div class="gems" id="gemList"></div>
+<p class="teach">Per al docent: <a href="#docent">solucions, textos dels QR i codis QR per a imprimir</a>.</p>
+</div>
+</section>
+
+<!-- COMÚ DELS REPTES -->
+<style>
+.rhead{display:flex;gap:16px;align-items:center;margin:18px 0 6px}
+.rhead h2{font-size:38px}
+.rhead small{display:block;color:var(--muted);font-weight:700}
+.msg{background:var(--navy);color:#e9edf8;border-radius:16px;padding:16px 18px;border-left:8px solid var(--gold);margin:12px 0}
+.msg b{color:var(--gold)}
+.box{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.steps span{padding:4px 12px;border-radius:99px;background:var(--line);font-weight:800;font-size:15px}
+.steps span.cur{background:var(--gold);color:#141a2e}.steps span.done{background:var(--ok);color:#fff}
+.q{font-size:21px;font-weight:800;margin:0 0 12px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{background:var(--card);border-color:var(--line);color:var(--ink);text-align:left;font-size:19px}
+.opts button:hover{border-color:var(--gold)}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
+.fb{min-height:28px;font-weight:800;margin-top:10px}
+.fb.bad{color:var(--red)}.fb.good{color:var(--ok)}
+.code{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.code span{width:64px;height:76px;display:grid;place-items:center;font-family:Bangers,Impact,sans-serif;font-size:46px;background:var(--navy);color:var(--gold);border-radius:12px;border:3px solid var(--gold)}
+.code span.off{color:transparent;border-style:dashed;background:transparent;border-color:var(--line)}
+.win{text-align:center}
+.win h3{font-size:34px;color:var(--ok)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+
+<!-- REPTE 1 -->
+<section class="view" id="v-repte1"><div class="wrap">
+<div class="rhead" id="h1"></div>
+<div class="msg"><b>Iron Man:</b> Thanos ha entrat en els nostres sistemes informàtics i ha bloquejat l'ordinador central. He preparat tres nivells de desafiaments de paraules. Si encerteu les quatre preguntes d'un nivell, apareixerà un número del codi. Si en falleu una, tornareu a l'inici del nivell!</div>
+<div class="steps" id="r1steps"></div>
+<div class="box" id="r1box"></div>
+<div class="code" id="r1code"></div>
+</div></section>
+
+<!-- REPTE 2 -->
+<style>
+.text{background:light-dark(#fbf6ec,#1f2a4a);border-radius:12px;padding:14px 16px;font-style:italic;margin:0 0 12px}
+.tf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.tf .bt{display:flex;gap:6px}
+.tf .bt button{min-width:64px;background:var(--card);border-color:var(--line);color:var(--ink)}
+.tf .bt button.sel{background:var(--navy);color:var(--gold);border-color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{background:var(--card);border:2px solid var(--line);color:var(--ink);font-size:19px}
+.chip.sel{background:var(--gold);color:#141a2e;border-color:#141a2e}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.col{border:2px solid var(--line);border-radius:14px;min-height:170px;padding:8px;background:var(--card);display:flex;flex-direction:column;gap:6px;text-align:left}
+.col h4{margin:0 0 4px;font-size:16px;background:var(--navy);color:#fff;border-radius:8px;padding:6px;text-align:center}
+.col .chip{font-size:16px;padding:.3em .6em;min-height:40px}
+.chip.wrong{border-color:var(--red);color:var(--red)}
+@media(max-width:700px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.frags{display:grid;gap:8px}
+.frag{text-align:left;background:var(--card);border:2px solid var(--line);color:var(--ink);font-weight:700}
+.frag.used{opacity:.35}
+.story{counter-reset:n;display:grid;gap:8px;margin:12px 0;padding:0;list-style:none}
+.story li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:light-dark(#fbf6ec,#1f2a4a);border-radius:12px;padding:10px 12px;font-weight:700}
+.story li::before{counter-increment:n;content:counter(n);width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800}
+.story li i{font-style:normal;font-family:Bangers,Impact,sans-serif;font-size:30px;color:var(--red)}
+</style>
+<section class="view" id="v-repte2"><div class="wrap">
+<div class="rhead" id="h2"></div>
+<div class="msg"><b>Bruce Banner:</b> Thanos ha alterat un bosc i ha deixat un informe i un conte desordenats. Llegiu amb atenció, classifiqueu les paraules i reconstruïu la història per a recuperar la gemma.</div>
+<div class="steps" id="r2steps"></div>
+<div id="r2box"></div>
+</div></section>
+
+<!-- REPTE 5 -->
+<style>
+.qr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.qr .n{width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-family:Bangers,Impact,sans-serif;font-size:26px}
+.qr p{margin:0 0 6px;font-weight:700}
+.qr .row input{flex:1 1 180px}
+.qr .st{font-weight:800;min-width:2ch}
+.qr.ok input{border-color:var(--ok)}
+</style>
+<section class="view" id="v-repte5"><div class="wrap">
+<div class="rhead" id="h5"></div>
+<div class="msg"><b>Spider-Man:</b> He atrapat en la meua teranyina sis missatges de Thanos, però estan incomplets. Estan amagats per l'aula en codis QR. Llegiu cada QR amb la tauleta, escriviu ací la paraula que falta i comproveu-la. Quan les tingueu totes, la primera lletra de cada paraula, en l'ordre dels QR, serà el codi.</div>
+<div class="box" id="r5box"></div>
+<div class="box win" id="r5win" hidden><h3>Missatges complets!</h3><p>Escriviu en un paper la <b>primera lletra</b> de cada paraula, del QR 1 al QR 6. Eixe és el codi per al guantelet.</p><p><b>Diari del Venjador.</b> Després, escriviu en el mur de la classe tres frases: què hem aprés, quin repte ha sigut el més difícil i per què, i com ens hem ajudat.</p></div>
+</div></section>
+
+<!-- REPTE 6 -->
+<style>
+.perg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pg{background:light-dark(#f6ecd4,#2a2a3e);border:3px solid #b08a4a;border-radius:18px 4px 18px 4px;padding:16px}
+.pg h4{font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:24px;letter-spacing:.04em;margin:0 0 8px;color:light-dark(#6b4a17,#e8c98a)}
+.pg blockquote{margin:0 0 10px;font-style:italic;font-weight:700}
+.pg .row input{width:100px;flex:none;text-align:center;font-size:22px;font-weight:800}
+.pg.ok{border-color:var(--ok)}
+@media(max-width:700px){.perg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-repte6"><div class="wrap">
+<div class="rhead" id="h6"></div>
+<div class="msg"><b>Doctor Strange:</b> Thanos ha desordenat els meus pergamins i hi ha posat trampes. Llegiu cada pergamí amb molta atenció i responeu amb un número. Compte: no tot és el que sembla!</div>
+<div class="perg" id="r6box"></div>
+<div class="box win" id="r6win" hidden><h3>La biblioteca està protegida!</h3><p>Els números dels pergamins, en ordre de l'1 al 4, formen el codi del guantelet.</p><p>Abans d'introduir-lo, el portaveu ha d'explicar al docent: com heu separat les síl·labes, com heu reconegut l'oració interrogativa i per què l'enciclopèdia és la font més fiable.</p></div>
+</div></section>
+
+<!-- DOCENT -->
+<style>
+.sol{width:100%;border-collapse:collapse;font-size:16px}
+.sol td,.sol th{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.sol th{background:var(--navy);color:#fff}
+.qrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.qrc{background:#fff;color:#141a2e;border:2px dashed #999;border-radius:12px;padding:12px;text-align:center}
+.qrc img{width:100%;max-width:200px;height:auto;image-rendering:pixelated}
+.qrc b{display:block;font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:26px}
+.qrc small{display:block;font-size:12px;line-height:1.35;margin-top:4px}
+@media(max-width:700px){.qrs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="view" id="v-docent"><div class="wrap">
+<div class="rhead"><div><h2>Vista del docent</h2><small>No la mostreu a l'alumnat</small></div></div>
+<div class="box"><h3 style="font-size:26px">Codis i solucions</h3>
+<div class="scroll"><table class="sol stack"><thead><tr><th>Repte</th><th>Codi</th><th>Solucions</th></tr></thead><tbody id="solBody"></tbody></table></div></div>
+<div class="box"><h3 style="font-size:26px">Codis QR del repte 5</h3>
+<p>Cada QR conté el text del missatge, no un enllaç: la tauleta el mostra directament, sense internet. Per a imprimir-los, feu clic dret sobre cada QR i deseu la imatge, o copieu el text en qualsevol generador de QR.</p>
+<div class="qrs" id="qrs"></div>
+<p id="qrNote" class="fb bad" hidden>Els codis QR no s'han pogut generar en este navegador. Copieu els textos en un generador de QR.</p></div>
+<div class="box"><h3 style="font-size:26px">Com compartir-ho</h3>
+<p>Doneu a cada equip l'enllaç directe del seu repte afegint al final de l'adreça <b>#repte1</b>, <b>#repte2</b>, <b>#repte5</b> o <b>#repte6</b>. No es guarda cap dada de l'alumnat.</p></div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/·/g,'').toLowerCase().trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gemSvg=(c,s=56)=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true"><path d="M30 18 L70 18 L88 42 L50 90 L12 42 Z" fill="${c}" stroke="#141a2e" stroke-width="4" stroke-linejoin="round"/><path d="M12 42 L88 42 M30 18 L40 42 L50 18 L60 42 L70 18 M40 42 L50 90 L60 42" fill="none" stroke="#141a2e" stroke-width="2.5"/></svg>`;
+
+const RETOS=[
+ {id:'repte1',n:1,t:'El sistema bloquejat',who:'Iron Man',gem:'Gemma de la Ment',c:'#f2c230',d:'Sinònims i antònims en tres nivells'},
+ {id:'repte2',n:2,t:'El misteri de la naturalesa',who:'Hulk',gem:'Gemma de la Realitat',c:'#d93a3a',d:'Comprensió lectora, classes de paraules i el conte'},
+ {id:'repte5',n:5,t:'La xarxa de missatges',who:'Spider-Man',gem:'Gemma del Poder',c:'#9b4fe0',d:'Missatges amb buits dels codis QR'},
+ {id:'repte6',n:6,t:'La biblioteca de Kamar-Taj',who:'Doctor Strange',gem:'Gemma del Temps',c:'#1f9d55',d:'Síl·labes, ortografia, oracions i fonts'},
+];
+$('#gemList').innerHTML=RETOS.map(r=>`<a class="gem" href="#${r.id}">${gemSvg(r.c)}<div><b>Repte ${r.n}. ${r.t}</b><span>${r.who} · ${r.gem}<br>${r.d}</span></div></a>`).join('');
+for(const r of RETOS){const h=$('#h'+r.n);if(h)h.innerHTML=`${gemSvg(r.c,64)}<div><h2>Repte ${r.n}. ${r.t}</h2><small>${r.who} · ${r.gem}</small></div>`}
+
+/* ---------- REPTE 1 ---------- */
+const L1=[
+ {name:'Nivell 1: sinònims i antònims',digit:6,qs:[
+  ['Thor és molt FORT. Quina paraula és un sinònim de «fort»?',['feble','robust','lent','menut'],1],
+  ['Spider-Man és molt RÀPID. Quin és un sinònim de «ràpid»?',['veloç','tranquil','maldestre','pesat'],0],
+  ['Iron Man ha construït una armadura NOVA. Quin és un antònim de «nova»?',['moderna','brillant','vella','gran'],2],
+  ['Hulk està ENFADAT. Quin és un antònim d\'«enfadat»?',['furiós','tranquil','enorme','trist'],1]]},
+ {name:'Nivell 2: paraules en context',digit:1,qs:[
+  ['«Black Widow és una espia molt ASTUTA.» Quin és el sinònim?',['llesta','distreta','alta','sorollosa'],0],
+  ['«Els Venjadors VAN DERROTAR els enemics.» Quin és el sinònim?',['van ajudar','van véncer','van escoltar','van perdre'],1],
+  ['«Thanos vol DESTRUIR l\'univers.» Quin és l\'antònim?',['trencar','dominar','construir','atacar'],2],
+  ['«La missió era molt PERILLOSA.» Quin és l\'antònim?',['arriscada','difícil','segura','llarga'],2]]},
+ {name:'Nivell 3: parelles i intrusos',digit:6,qs:[
+  ['Quina parella NO és de sinònims?',['valent – coratjós','heroi – malvat','ajudar – col·laborar','ràpid – veloç'],1],
+  ['Quina parella és d\'antònims?',['enorme – gegant','victòria – derrota','escut – protecció','poder – força'],1],
+  ['«Hulk és enorme, però Ant-Man és ___.» Quin antònim completa la frase?',['gegant','diminut','fort','feble'],1],
+  ['«Doctor Strange és molt SAVI.» Quina paraula NO és sinònim de «savi»?',['intel·ligent','culte','ignorant','llest'],2]]},
+];
+const r1={lv:0,q:0,lock:false};
+function r1render(){
+ $('#r1steps').innerHTML=L1.map((l,i)=>`<span class="${i<r1.lv?'done':i===r1.lv?'cur':''}">Nivell ${i+1}</span>`).join('');
+ $('#r1code').innerHTML=L1.map((l,i)=>`<span class="${i<r1.lv?'':'off'}">${i<r1.lv?l.digit:'?'}</span>`).join('');
+ const box=$('#r1box');
+ if(r1.lv>=L1.length){box.innerHTML=`<div class="win"><h3>Sistema desbloquejat!</h3><p>El vostre codi és el que veieu a sota. Introduïu-lo en el guantelet de l'ordinador del docent.</p><button class="btn2" id="r1again">Tornar a començar</button></div>`;$('#r1again').onclick=()=>{r1.lv=0;r1.q=0;r1render()};return}
+ const l=L1[r1.lv],q=l.qs[r1.q];
+ box.innerHTML=`<p style="color:var(--muted);font-weight:800;margin:0 0 6px">${l.name} · pregunta ${r1.q+1} de 4</p><p class="q">${esc(q[0])}</p><div class="opts">${q[1].map((o,i)=>`<button data-i="${i}">${'abcd'[i]}) ${esc(o)}</button>`).join('')}</div><div class="fb" id="r1fb"></div>`;
+ box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+  if(r1.lock)return;r1.lock=true;
+  const fb=$('#r1fb');
+  if(+b.dataset.i===q[2]){b.style.borderColor='var(--ok)';fb.className='fb good';fb.textContent='Correcte!';
+   setTimeout(()=>{r1.lock=false;r1.q++;if(r1.q>=4){r1.lv++;r1.q=0;r1levelDone()}else r1render()},700)}
+  else{b.style.borderColor='var(--red)';fb.className='fb bad';fb.textContent='Oh, no! Thanos us ha enganyat. Torneu a l\'inici del nivell.';
+   setTimeout(()=>{r1.lock=false;r1.q=0;r1render()},1600)}
+ });
+}
+function r1levelDone(){
+ if(r1.lv>=L1.length){r1render();return}
+ r1render();
+ const d=L1[r1.lv-1].digit;
+ $('#r1box').insertAdjacentHTML('afterbegin',`<div class="fb good" style="font-size:20px">Nivell superat! Número del codi: ${d}</div>`);
+}
+
+/* ---------- REPTE 2 ---------- */
+const TF=[['L\'herba està seca.',true],['Les sargantanes tenen més menjar que abans.',false],['Bruce Banner pensa que la culpa és de Thanos.',true],['Aquest text és un conte de fades.',false]];
+const COLS=['Noms','Adjectius','Verbs','Articles'];
+const WORDS=[['bosc',0],['herba',0],['àguiles',0],['verd',1],['seca',1],['mortes',1],['menjar',2],['desaparéixer',2],['arreglem',2],['el',3],['la',3],['les',3]];
+const FR=[['Hi havia una vegada un bosc ple de vida on vivien molts animals.','G'],['Un dia, Thanos va arribar i va fer que l\'herba s\'assecara.','R'],['Els animals no tenien menjar i van començar a desaparéixer.','O'],['Aleshores, Hulk i els nous Venjadors van acudir a ajudar.','O'],['Gràcies al treball en equip, el bosc va tornar a estar ple de vida.','T']];
+const FR_SHOW=[2,4,0,3,1];
+const r2={step:0,tf:[null,null,null,null],place:{},sel:null,order:[]};
+const shuffled=[7,3,10,0,5,8,1,11,4,6,9,2];
+function r2render(){
+ const names=['Pas 1. L\'informe','Pas 2. Les paraules','Pas 3. El conte'];
+ $('#r2steps').innerHTML=names.map((n,i)=>`<span class="${i<r2.step?'done':i===r2.step?'cur':''}">${n}</span>`).join('');
+ const box=$('#r2box');
+ if(r2.step===0){
+  box.innerHTML=`<div class="box"><p class="q">Llegiu l'informe i responeu vertader (V) o fals (F).</p>
+  <p class="text">Informe de Bruce Banner. He arribat al bosc verd de la serra i alguna cosa va malament. L'herba està seca i quasi no queden saltamartins. Sense saltamartins, les sargantanes no tenen què menjar i han començat a desaparéixer. Les serps i les àguiles també estan en perill. En el sòl només queden fulles mortes. Crec que Thanos ha trencat l'equilibri del bosc. Si no ho arreglem, tot el bosc en patirà les conseqüències.</p>
+  ${TF.map((t,i)=>`<div class="tf"><span>${i+1}. ${esc(t[0])}</span><span class="bt"><button data-i="${i}" data-v="1" class="${r2.tf[i]===true?'sel':''}">V</button><button data-i="${i}" data-v="0" class="${r2.tf[i]===false?'sel':''}">F</button></span></div>`).join('')}
+  <div class="row" style="margin-top:12px"><button class="btn" id="r2c1">Comprovar</button><span class="fb" id="r2fb"></span></div></div>`;
+  box.querySelectorAll('.tf button').forEach(b=>b.onclick=()=>{r2.tf[+b.dataset.i]=b.dataset.v==='1';r2render()});
+  $('#r2c1').onclick=()=>{const ok=TF.every((t,i)=>r2.tf[i]===t[1]);const fb=$('#r2fb');
+   if(r2.tf.includes(null)){fb.className='fb bad';fb.textContent='Responeu les quatre frases.';return}
+   if(ok){r2.step=1;r2render()}else{const n=TF.filter((t,i)=>r2.tf[i]!==t[1]).length;fb.className='fb bad';fb.textContent=`Hi ha ${n} ${n>1?'respostes incorrectes':'resposta incorrecta'}. Torneu a llegir el text.`}};
+ } else if(r2.step===1){
+  const free=shuffled.filter(i=>r2.place[i]===undefined);
+  box.innerHTML=`<div class="box"><p class="q">Toqueu una paraula i després la columna on va.</p>
+  <div class="chips">${free.map(i=>`<button class="chip ${r2.sel===i?'sel':''}" data-w="${i}">${esc(WORDS[i][0])}</button>`).join('')||'<span style="color:var(--muted)">Totes les paraules estan col·locades.</span>'}</div>
+  <div class="cols">${COLS.map((c,ci)=>`<div class="col" data-c="${ci}" role="button" tabindex="0"><h4>${c}</h4>${Object.keys(r2.place).filter(k=>r2.place[k]===ci).map(k=>`<button class="chip ${r2.wrong&&r2.wrong.includes(+k)?'wrong':''}" data-back="${k}">${esc(WORDS[k][0])}</button>`).join('')}</div>`).join('')}</div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="r2c2">Comprovar</button><span class="fb" id="r2fb"></span></div></div>`;
+  box.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{r2.sel=+b.dataset.w;r2.wrong=null;r2render()});
+  box.querySelectorAll('[data-back]').forEach(b=>b.onclick=e=>{e.stopPropagation();delete r2.place[b.dataset.back];r2.wrong=null;r2render()});
+  box.querySelectorAll('.col').forEach(c=>{const put=()=>{if(r2.sel===null)return;r2.place[r2.sel]=+c.dataset.c;r2.sel=null;r2.wrong=null;r2render()};c.onclick=put;c.onkeydown=e=>{if(e.key==='Enter')put()}});
+  $('#r2c2').onclick=()=>{const fb=$('#r2fb');
+   if(Object.keys(r2.place).length<WORDS.length){fb.className='fb bad';fb.textContent='Falten paraules per col·locar.';return}
+   r2.wrong=Object.keys(r2.place).map(Number).filter(k=>r2.place[k]!==WORDS[k][1]);
+   if(!r2.wrong.length){r2.step=2;r2render()}else{r2render();$('#r2fb').className='fb bad';$('#r2fb').textContent=`Hi ha ${r2.wrong.length} ${r2.wrong.length>1?'paraules':'paraula'} en la columna equivocada (en roig). Toqueu-les per a tornar-les a col·locar.`}};
+ } else {
+  const done=r2.order.length===5&&r2.order.every((f,i)=>f===i);
+  box.innerHTML=`<div class="box"><p class="q">Thanos ha desordenat el conte. Toqueu els fragments en l'ordre correcte.</p>
+  <div class="frags">${FR_SHOW.map(i=>`<button class="frag ${r2.order.includes(i)?'used':''}" data-f="${i}" ${r2.order.includes(i)?'disabled':''}>${esc(FR[i][0])}</button>`).join('')}</div>
+  <ol class="story">${r2.order.map(i=>`<li><span>${esc(FR[i][0])}</span>${done?`<i>${FR[i][1]}</i>`:''}</li>`).join('')}</ol>
+  <div class="row"><button class="btn" id="r2c3">Comprovar</button><button class="btn2" id="r2reset">Tornar a ordenar</button><span class="fb" id="r2fb"></span></div></div>
+  ${done?`<div class="box win"><h3>Conte reconstruït!</h3><p>Les lletres amagades formen el codi del guantelet.</p><div class="code">${FR.map(f=>`<span>${f[1]}</span>`).join('')}</div><p>Abans d'introduir-lo, el portaveu explica al docent quina part és el <b>plantejament</b>, quina el <b>nus</b> i quina el <b>desenllaç</b>.</p></div>`:''}`;
+  box.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{if(r2.order.length<5){r2.order.push(+b.dataset.f);r2render()}});
+  $('#r2reset').onclick=()=>{r2.order=[];r2render()};
+  $('#r2c3').onclick=()=>{const fb=$('#r2fb');
+   if(r2.order.length<5){fb.className='fb bad';fb.textContent='Col·loqueu els cinc fragments.';return}
+   if(!done){fb.className='fb bad';fb.textContent='La història no té sentit en este ordre. Penseu: com comença un conte? Què passa després? Com acaba?'}};
+ }
+}
+
+/* ---------- REPTE 5 ---------- */
+const QR=[
+ ['Les paraules que expressen accions, com «córrer» o «saltar», són ___.',['verbs']],
+ ['El signe ? que posem al final d\'una pregunta s\'anomena signe d\'___.',['interrogació']],
+ ['«Valent» i «coratjós» volen dir el mateix: són paraules ___.',['sinònimes','sinònims']],
+ ['Escrivim una lletra majúscula a l\'___ de cada oració.',['inici']],
+ ['Un conjunt de paraules ordenades que té sentit complet és una ___.',['oració']],
+ ['Les paraules que anomenen persones, animals o coses, com «escut» o «Thor», són ___.',['noms']],
+];
+const r5ok=new Set();
+function r5render(){
+ $('#r5box').innerHTML=QR.map((q,i)=>`<div class="qr ${r5ok.has(i)?'ok':''}" id="qr${i}"><div class="n">${i+1}</div><div><p>Paraula que falta en el QR ${i+1}:</p><div class="row"><input id="in${i}" autocomplete="off" aria-label="Paraula del QR ${i+1}" ${r5ok.has(i)?'disabled':''}><button class="btn" data-q="${i}" ${r5ok.has(i)?'hidden':''}>Comprovar</button><span class="st fb" id="st${i}"></span></div></div></div>`).join('');
+ document.querySelectorAll('#r5box [data-q]').forEach(b=>{const i=+b.dataset.q;const inp=$('#in'+i);
+  const go=()=>{const v=inp.value,st=$('#st'+i),exact=QR[i][1].some(a=>v.trim().toLowerCase()===a),loose=QR[i][1].some(a=>norm(v)===norm(a));
+   if(exact){r5ok.add(i);$('#qr'+i).classList.add('ok');inp.disabled=true;b.hidden=true;st.className='st fb good';st.textContent='Correcte!';if(r5ok.size===6)$('#r5win').hidden=false}
+   else if(loose){st.className='st fb bad';st.textContent='Quasi! Reviseu l\'accent o l\'ortografia.'}
+   else{st.className='st fb bad';st.textContent=v.trim()?'No és eixa paraula. Torneu a llegir la frase.':'Escriviu una paraula.'}};
+  b.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}});
+}
+
+/* ---------- REPTE 6 ---------- */
+const PG=[
+ ['1. Les síl·labes','«Thanos busca la gemma del Temps.»','Quantes síl·labes té la paraula «gemma»?',2,'Pista: dieu la paraula a poc a poc i doneu una palmada per síl·laba.'],
+ ['2. L\'ortografia','«Doctor Strange obri el llibre amb molta cura.»','Quantes faltes d\'ortografia té l\'oració?',0,'Reviseu-la paraula per paraula abans de respondre.'],
+ ['3. Les oracions','«On és la gemma? Strange la busca per tota la biblioteca. Thanos no la trobarà mai!»','Quantes oracions interrogatives hi ha?',1,'Pista: busqueu el signe que posem quan fem una pregunta.'],
+ ['4. Les fonts','Per a buscar informació sobre un llibre podem consultar: 1) un comentari en una xarxa social, 2) una enciclopèdia infantil, 3) un vídeo sense autor, 4) un missatge d\'un desconegut.','Quin número té la font més fiable?',2,'Pista: quina font ha sigut revisada per persones expertes?'],
+];
+const r6ok=new Set();
+function r6render(){
+ $('#r6box').innerHTML=PG.map((p,i)=>`<div class="pg ${r6ok.has(i)?'ok':''}" id="pg${i}"><h4>Pergamí ${esc(p[0])}</h4><blockquote>${esc(p[1])}</blockquote><p style="font-weight:800;margin:0 0 8px">${esc(p[2])}</p><div class="row"><input id="pi${i}" inputmode="numeric" maxlength="2" aria-label="Resposta del pergamí ${i+1}" ${r6ok.has(i)?'disabled':''}><button class="btn" data-p="${i}" ${r6ok.has(i)?'hidden':''}>Comprovar</button></div><div class="fb" id="pf${i}"></div></div>`).join('');
+ document.querySelectorAll('#r6box [data-p]').forEach(b=>{const i=+b.dataset.p,inp=$('#pi'+i);
+  const go=()=>{const f=$('#pf'+i),v=inp.value.trim();
+   if(v===''){f.className='fb bad';f.textContent='Escriviu un número.';return}
+   if(+v===PG[i][3]&&/^\d+$/.test(v)){r6ok.add(i);$('#pg'+i).classList.add('ok');inp.disabled=true;b.hidden=true;f.className='fb good';f.textContent='Correcte! Apunteu este número.';if(r6ok.size===4)$('#r6win').hidden=false}
+   else{f.className='fb bad';f.textContent='No és correcte. '+PG[i][4]}};
+  b.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}});
+}
+
+/* ---------- DOCENT ---------- */
+const SOL=[
+ ['1. Iron Man','6 – 1 – 6','Nivell 1: b, a, c, b · Nivell 2: a, b, c, c · Nivell 3: b, b, b, c'],
+ ['2. Hulk','GROOT','V, F, V, F · Noms: bosc, herba, àguiles · Adjectius: verd, seca, mortes · Verbs: menjar, desaparéixer, arreglem · Articles: el, la, les · Conte: «Hi havia…», «Un dia…», «Els animals…», «Aleshores…», «Gràcies…»'],
+ ['5. Spider-Man','VISION','verbs, interrogació, sinònimes, inici, oració, noms'],
+ ['6. Doctor Strange','2 – 0 – 1 – 2','gem-ma = 2 · 0 faltes · 1 interrogativa · font 2 (enciclopèdia)'],
+];
+$('#solBody').innerHTML=SOL.map(s=>`<tr><td>${s[0]}</td><td><b>${s[1]}</b></td><td>${s[2]}</td></tr>`).join('');
+const QRTXT=QR.map((q,i)=>`Missatge ${i+1} de Thanos (repte 5): ${q[0]}`);
+const qrBox=$('#qrs');
+try{
+ if(typeof qrcode!=='function')throw 0;
+ qrBox.innerHTML=QRTXT.map((t,i)=>{const q=qrcode(0,'M');q.addData(unescape(encodeURIComponent(t)),'Byte');q.make();return `<div class="qrc"><b>QR ${i+1}</b><img alt="Codi QR ${i+1}" src="${q.createDataURL(8,4)}"><small>${esc(t)}</small></div>`}).join('');
+}catch(e){
+ $('#qrNote').hidden=false;
+ qrBox.innerHTML=QRTXT.map((t,i)=>`<div class="qrc"><b>QR ${i+1}</b><small>${esc(t)}</small></div>`).join('');
+}
+
+/* ---------- RUTES ---------- */
+const views=['inici','repte1','repte2','repte5','repte6','docent'];
+const init={repte1:r1render,repte2:r2render,repte5:r5render,repte6:r6render};
+function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'inici';
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ $('#homeLink').hidden=v==='inici';
+ if(init[v]&&!init[v].done){init[v]();init[v].done=true}
+ window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
