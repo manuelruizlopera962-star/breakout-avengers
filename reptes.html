@@ -160,7 +160,7 @@ header a{color:var(--gold);font-weight:800;text-decoration:none;white-space:nowr
 <div class="rhead" id="h6"></div>
 <div class="msg"><b>Doctor Strange:</b> Thanos ha desordenat els meus pergamins i hi ha posat trampes. Llegiu cada pergamí amb molta atenció i responeu amb un número. Compte: no tot és el que sembla!</div>
 <div class="perg" id="r6box"></div>
-<div class="box win" id="r6win" hidden><h3>La biblioteca està protegida!</h3><p>Els números dels pergamins, en ordre de l'1 al 4, formen el codi del guantelet.</p><p>Abans d'introduir-lo, el portaveu ha d'explicar al docent: com heu separat les síl·labes, com heu reconegut l'oració interrogativa i per què l'enciclopèdia és la font més fiable.</p></div>
+<div class="box win" id="r6win" hidden><h3>La biblioteca està protegida!</h3><p>Els números dels pergamins, en ordre de l'1 al 4, formen el codi del guantelet.</p><p>Abans d'introduir-lo, el portaveu ha d'explicar al docent: com heu separat les síl·labes, com heu reconegut l'oració interrogativa i per què les fonts 1, 3 i 4 no són fiables.</p></div>
 </div></section>
 
 <!-- DOCENT -->
@@ -197,27 +197,27 @@ const gemSvg=(c,s=56)=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100" ar
 
 const RETOS=[
  {id:'repte1',n:1,t:'El sistema bloquejat',who:'Iron Man',gem:'Gemma de la Ment',c:'#f2c230',d:'Sinònims i antònims en tres nivells'},
- {id:'repte2',n:2,t:'El misteri de la naturalesa',who:'Hulk',gem:'Gemma de la Realitat',c:'#d93a3a',d:'Comprensió lectora, classes de paraules i el conte'},
- {id:'repte5',n:5,t:'La xarxa de missatges',who:'Spider-Man',gem:'Gemma del Poder',c:'#9b4fe0',d:'Missatges amb buits dels codis QR'},
- {id:'repte6',n:6,t:'La biblioteca de Kamar-Taj',who:'Doctor Strange',gem:'Gemma del Temps',c:'#1f9d55',d:'Síl·labes, ortografia, oracions i fonts'},
+ {id:'repte2',n:2,t:'Emergència a la naturalesa',who:'Hulk',gem:'Gemma de la Realitat',c:'#d93a3a',d:'Comprensió lectora, classes de paraules i el conte'},
+ {id:'repte5',n:5,t:'Missatges enredats',who:'Spider-Man',gem:'Gemma del Poder',c:'#9b4fe0',d:'Missatges amb buits dels codis QR'},
+ {id:'repte6',n:6,t:'Els pergamins de Kamar-Taj',who:'Doctor Strange',gem:'Gemma del Temps',c:'#1f9d55',d:'Síl·labes, ortografia, oracions i fonts'},
 ];
 $('#gemList').innerHTML=RETOS.map(r=>`<a class="gem" href="#${r.id}">${gemSvg(r.c)}<div><b>Repte ${r.n}. ${r.t}</b><span>${r.who} · ${r.gem}<br>${r.d}</span></div></a>`).join('');
 for(const r of RETOS){const h=$('#h'+r.n);if(h)h.innerHTML=`${gemSvg(r.c,64)}<div><h2>Repte ${r.n}. ${r.t}</h2><small>${r.who} · ${r.gem}</small></div>`}
 
 /* ---------- REPTE 1 ---------- */
 const L1=[
- {name:'Nivell 1: sinònims i antònims',digit:6,qs:[
-  ['Thor és molt FORT. Quina paraula és un sinònim de «fort»?',['feble','robust','lent','menut'],1],
+ {name:'Nivell 1: sinònims i antònims en joc',digit:6,qs:[
+  ['Thor és molt FORT. Quina paraula és un sinònim de «fort»?',['feble','robust','lent','xicotet'],1],
   ['Spider-Man és molt RÀPID. Quin és un sinònim de «ràpid»?',['veloç','tranquil','maldestre','pesat'],0],
   ['Iron Man ha construït una armadura NOVA. Quin és un antònim de «nova»?',['moderna','brillant','vella','gran'],2],
   ['Hulk està ENFADAT. Quin és un antònim d\'«enfadat»?',['furiós','tranquil','enorme','trist'],1]]},
- {name:'Nivell 2: paraules en context',digit:1,qs:[
+ {name:'Nivell 2: sinònims i antònims en acció',digit:1,qs:[
   ['«Black Widow és una espia molt ASTUTA.» Quin és el sinònim?',['llesta','distreta','alta','sorollosa'],0],
-  ['«Els Venjadors VAN DERROTAR els enemics.» Quin és el sinònim?',['van ajudar','van véncer','van escoltar','van perdre'],1],
+  ['«Els Venjadors VAN DERROTAR els seus enemics.» Quin és el sinònim?',['van ajudar','van véncer','van escoltar','van perdre'],1],
   ['«Thanos vol DESTRUIR l\'univers.» Quin és l\'antònim?',['trencar','dominar','construir','atacar'],2],
   ['«La missió era molt PERILLOSA.» Quin és l\'antònim?',['arriscada','difícil','segura','llarga'],2]]},
  {name:'Nivell 3: parelles i intrusos',digit:6,qs:[
-  ['Quina parella NO és de sinònims?',['valent – coratjós','heroi – malvat','ajudar – col·laborar','ràpid – veloç'],1],
+  ['Quina parella NO és de sinònims?',['valent – audaç','heroi – malvat','ajudar – col·laborar','ràpid – veloç'],1],
   ['Quina parella és d\'antònims?',['enorme – gegant','victòria – derrota','escut – protecció','poder – força'],1],
   ['«Hulk és enorme, però Ant-Man és ___.» Quin antònim completa la frase?',['gegant','diminut','fort','feble'],1],
   ['«Doctor Strange és molt SAVI.» Quina paraula NO és sinònim de «savi»?',['intel·ligent','culte','ignorant','llest'],2]]},
@@ -248,19 +248,19 @@ function r1levelDone(){
 
 /* ---------- REPTE 2 ---------- */
 const TF=[['L\'herba està seca.',true],['Les sargantanes tenen més menjar que abans.',false],['Bruce Banner pensa que la culpa és de Thanos.',true],['Aquest text és un conte de fades.',false]];
-const COLS=['Noms','Adjectius','Verbs','Articles'];
+const COLS=['Substantius (noms)','Adjectius','Verbs','Articles'];
 const WORDS=[['bosc',0],['herba',0],['àguiles',0],['verd',1],['seca',1],['mortes',1],['menjar',2],['desaparéixer',2],['arreglem',2],['el',3],['la',3],['les',3]];
 const FR=[['Hi havia una vegada un bosc ple de vida on vivien molts animals.','G'],['Un dia, Thanos va arribar i va fer que l\'herba s\'assecara.','R'],['Els animals no tenien menjar i van començar a desaparéixer.','O'],['Aleshores, Hulk i els nous Venjadors van acudir a ajudar.','O'],['Gràcies al treball en equip, el bosc va tornar a estar ple de vida.','T']];
 const FR_SHOW=[2,4,0,3,1];
 const r2={step:0,tf:[null,null,null,null],place:{},sel:null,order:[]};
 const shuffled=[7,3,10,0,5,8,1,11,4,6,9,2];
 function r2render(){
- const names=['Pas 1. L\'informe','Pas 2. Les paraules','Pas 3. El conte'];
+ const names=['Pas 1. L\'informe','Pas 2. La supervivència de les paraules','Pas 3. El caos del conte'];
  $('#r2steps').innerHTML=names.map((n,i)=>`<span class="${i<r2.step?'done':i===r2.step?'cur':''}">${n}</span>`).join('');
  const box=$('#r2box');
  if(r2.step===0){
   box.innerHTML=`<div class="box"><p class="q">Llegiu l'informe i responeu vertader (V) o fals (F).</p>
-  <p class="text">Informe de Bruce Banner. He arribat al bosc verd de la serra i alguna cosa va malament. L'herba està seca i quasi no queden saltamartins. Sense saltamartins, les sargantanes no tenen què menjar i han començat a desaparéixer. Les serps i les àguiles també estan en perill. En el sòl només queden fulles mortes. Crec que Thanos ha trencat l'equilibri del bosc. Si no ho arreglem, tot el bosc en patirà les conseqüències.</p>
+  <p class="text">Informe de Bruce Banner. He arribat al bosc verd de la serra i alguna cosa va malament. L'herba està seca i quasi no queden saltamartins. Sense saltamartins, les sargantanes no tenen què menjar i han començat a desaparéixer. Les serps i les àguiles també estan en perill. En el sòl, els bolets i els cucs continuen transformant les fulles mortes en abonament. Crec que Thanos ha trencat una baula de la cadena. Si no ho arreglem, tot el bosc es veurà afectat.</p>
   ${TF.map((t,i)=>`<div class="tf"><span>${i+1}. ${esc(t[0])}</span><span class="bt"><button data-i="${i}" data-v="1" class="${r2.tf[i]===true?'sel':''}">V</button><button data-i="${i}" data-v="0" class="${r2.tf[i]===false?'sel':''}">F</button></span></div>`).join('')}
   <div class="row" style="margin-top:12px"><button class="btn" id="r2c1">Comprovar</button><span class="fb" id="r2fb"></span></div></div>`;
   box.querySelectorAll('.tf button').forEach(b=>b.onclick=()=>{r2.tf[+b.dataset.i]=b.dataset.v==='1';r2render()});
@@ -297,12 +297,12 @@ function r2render(){
 
 /* ---------- REPTE 5 ---------- */
 const QR=[
- ['Les paraules que expressen accions, com «córrer» o «saltar», són ___.',['verbs']],
+ ['Les paraules que expressen accions, com «dormir», «saltar» o «córrer», són ___.',['verbs']],
  ['El signe ? que posem al final d\'una pregunta s\'anomena signe d\'___.',['interrogació']],
- ['«Valent» i «coratjós» volen dir el mateix: són paraules ___.',['sinònimes','sinònims']],
- ['Escrivim una lletra majúscula a l\'___ de cada oració.',['inici']],
+ ['«Amagar» i «ocultar» tenen el mateix significat, per això són paraules ___.',['sinònimes','sinònims']],
+ ['Escrivim una lletra majúscula a l\'___ d\'una oració.',['inici']],
  ['Un conjunt de paraules ordenades que té sentit complet és una ___.',['oració']],
- ['Les paraules que anomenen persones, animals o coses, com «escut» o «Thor», són ___.',['noms']],
+ ['Les paraules que anomenen persones, animals, objectes o sentiments són ___.',['noms']],
 ];
 const r5ok=new Set();
 function r5render(){
@@ -317,10 +317,10 @@ function r5render(){
 
 /* ---------- REPTE 6 ---------- */
 const PG=[
- ['1. Les síl·labes','«Thanos busca la gemma del Temps.»','Quantes síl·labes té la paraula «gemma»?',2,'Pista: dieu la paraula a poc a poc i doneu una palmada per síl·laba.'],
- ['2. L\'ortografia','«Doctor Strange obri el llibre amb molta cura.»','Quantes faltes d\'ortografia té l\'oració?',0,'Reviseu-la paraula per paraula abans de respondre.'],
- ['3. Les oracions','«On és la gemma? Strange la busca per tota la biblioteca. Thanos no la trobarà mai!»','Quantes oracions interrogatives hi ha?',1,'Pista: busqueu el signe que posem quan fem una pregunta.'],
- ['4. Les fonts','Per a buscar informació sobre un llibre podem consultar: 1) un comentari en una xarxa social, 2) una enciclopèdia infantil, 3) un vídeo sense autor, 4) un missatge d\'un desconegut.','Quin número té la font més fiable?',2,'Pista: quina font ha sigut revisada per persones expertes?'],
+ ['1. Les síl·labes','«Thanos vol recuperar la gemma del Temps.»','Quantes síl·labes té la paraula «gemma»?',2,'Pista: dieu la paraula a poc a poc i doneu una palmada per síl·laba.'],
+ ['2. L\'ortografia','«El Doctor Strange obri el llibre per la pàgina 58.»','Quantes faltes d\'ortografia té l\'oració?',0,'Reviseu-la paraula per paraula abans de respondre.'],
+ ['3. Les oracions','«On ha amagat la gemma el Doctor Strange? Thanos és incapaç de trobar-la. Segur que està entre llibres…»','Quantes oracions interrogatives hi ha?',1,'Pista: busqueu el signe que posem quan fem una pregunta.'],
+ ['4. Les fonts','Si volem buscar informació sobre un llibre, podem consultar: 1) un comentari en una xarxa social, 2) una enciclopèdia infantil, 3) un vídeo sense autor, 4) un missatge d\'un desconegut.','Quin número té la font més fiable?',2,'Pista: quina font ha sigut revisada per persones expertes?'],
 ];
 const r6ok=new Set();
 function r6render(){

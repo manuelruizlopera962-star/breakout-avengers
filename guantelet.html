@@ -80,14 +80,14 @@ li.on .dot{background:var(--c);box-shadow:0 0 10px var(--c)}
 /* ===== CONFIGURACIÓ PER AL DOCENT =====
    Canvieu "codigo" (el que escriurà l'alumnat) i "pista" (el repte de cada gemma).
    Els codis no distingixen majúscules ni accents. */
-const MENSAJE_FINAL = "Heu reunit les sis gemmes en el guantelet. Però compte: Thanos encara no s'ha rendit i prepara l'últim atac. Estigueu preparats per a la batalla final!";
+const MENSAJE_FINAL = "Heu reunit les sis gemmes en el guantelet! Nick Fury vos espera en la cerimònia de graduació dels nous Venjadors.";
 const GEMAS = [
   {id:"mente", nombre:"Gemma de la Ment", color:"#ffd21f", codigo:"616", pista:"Repte 1: El sistema bloquejat (sinònims i antònims).", puntos:[{p:[-0.016,1.068,0.278],n:[0,0.05,1],r:[0.075,0.075,0.03]}]},
-  {id:"realidad", nombre:"Gemma de la Realitat", color:"#e5262e", codigo:"GROOT", pista:"Repte 2: El misteri de la naturalesa (comprensió lectora, classes de paraules i conte).", puntos:[{p:[-0.106,1.337,0.233],n:[-0.18,0.24,0.95],r:[0.05,0.06,0.03]}]},
+  {id:"realidad", nombre:"Gemma de la Realitat", color:"#e5262e", codigo:"GROOT", pista:"Repte 2: Emergència a la naturalesa (comprensió lectora, classes de paraules i conte).", puntos:[{p:[-0.106,1.337,0.233],n:[-0.18,0.24,0.95],r:[0.05,0.06,0.03]}]},
   {id:"espacio", nombre:"Gemma de l'Espai", color:"#2f8fff", codigo:"THOR", pista:"Repte 3: El missatge perdut (desxifrar el missatge de Nick Fury).", puntos:[{p:[0.059,1.332,0.23],n:[0.3,0.16,0.94],r:[0.05,0.06,0.03]}]},
-  {id:"alma", nombre:"Gemma de l'Ànima", color:"#ff8a1f", codigo:"HULK", pista:"Repte 4: El secret de la cova de les paraules (endevinalles i signes de puntuació).", puntos:[{p:[-0.2,1.347,0.215],n:[-0.4,0.25,0.88],r:[0.05,0.06,0.03]}]},
-  {id:"poder", nombre:"Gemma del Poder", color:"#b44dff", codigo:"VISION", pista:"Repte 5: La xarxa de missatges de Spider-Man (codis QR).", puntos:[{p:[0.185,1.313,0.198],n:[0.52,0.07,0.85],r:[0.05,0.06,0.03]}]},
-  {id:"tiempo", nombre:"Gemma del Temps", color:"#2ecc5a", codigo:"2012", pista:"Repte 6: La biblioteca de Kamar-Taj (síl·labes, ortografia, oracions i fonts fiables).", puntos:[{p:[0.285,0.905,-0.107],n:[0.7,-0.5,-0.3],r:[0.045,0.04,0.03]},{p:[-0.275,0.9,-0.12],n:[-0.7,-0.5,-0.4],r:[0.045,0.04,0.03]}]}
+  {id:"alma", nombre:"Gemma de l'Ànima", color:"#ff8a1f", codigo:"HULK", pista:"Repte 4: El secret de les coves (endevinalles i pintures rupestres).", puntos:[{p:[-0.2,1.347,0.215],n:[-0.4,0.25,0.88],r:[0.05,0.06,0.03]}]},
+  {id:"poder", nombre:"Gemma del Poder", color:"#b44dff", codigo:"VISION", pista:"Repte 5: Missatges enredats (els codis QR de Spider-Man).", puntos:[{p:[0.185,1.313,0.198],n:[0.52,0.07,0.85],r:[0.05,0.06,0.03]}]},
+  {id:"tiempo", nombre:"Gemma del Temps", color:"#2ecc5a", codigo:"2012", pista:"Repte 6: Els pergamins de Kamar-Taj (síl·labes, ortografia, oracions i fonts fiables).", puntos:[{p:[0.285,0.905,-0.107],n:[0.7,-0.5,-0.3],r:[0.045,0.04,0.03]},{p:[-0.275,0.9,-0.12],n:[-0.7,-0.5,-0.4],r:[0.045,0.04,0.03]}]}
 ];
 /* ========================================== */
 const KEY = "breakout-thanos-modelo";
