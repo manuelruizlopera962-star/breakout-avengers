@@ -180,9 +180,9 @@ header a{color:var(--gold);font-weight:800;text-decoration:none;white-space:nowr
 <div class="box"><h3 style="font-size:26px">Codis i solucions</h3>
 <div class="scroll"><table class="sol stack"><thead><tr><th>Repte</th><th>Codi</th><th>Solucions</th></tr></thead><tbody id="solBody"></tbody></table></div></div>
 <div class="box"><h3 style="font-size:26px">Codis QR del repte 5</h3>
-<p>Cada QR conté el text del missatge, no un enllaç: la tauleta el mostra directament, sense internet. Per a imprimir-los, feu clic dret sobre cada QR i deseu la imatge, o copieu el text en qualsevol generador de QR.</p>
+<p>Cada QR obri un arxiu de Google Drive amb el missatge, així que la tauleta necessita internet. Comproveu que els arxius estan compartits amb «Qualsevol persona amb l'enllaç». Per a imprimir-los, feu clic dret sobre cada QR i deseu la imatge.</p>
 <div class="qrs" id="qrs"></div>
-<p id="qrNote" class="fb bad" hidden>Els codis QR no s'han pogut generar en este navegador. Copieu els textos en un generador de QR.</p></div>
+<p id="qrNote" class="fb bad" hidden>Els codis QR no s'han pogut generar en este navegador. Useu els enllaços de davall.</p></div>
 <div class="box"><h3 style="font-size:26px">Com compartir-ho</h3>
 <p>Doneu a cada equip l'enllaç directe del seu repte afegint al final de l'adreça <b>#repte1</b>, <b>#repte2</b>, <b>#repte5</b> o <b>#repte6</b>. No es guarda cap dada de l'alumnat.</p></div>
 </div></section>
@@ -341,14 +341,14 @@ const SOL=[
  ['6. Doctor Strange','2 – 0 – 1 – 2','gem-ma = 2 · 0 faltes · 1 interrogativa · font 2 (enciclopèdia)'],
 ];
 $('#solBody').innerHTML=SOL.map(s=>`<tr><td>${s[0]}</td><td><b>${s[1]}</b></td><td>${s[2]}</td></tr>`).join('');
-const QRTXT=QR.map((q,i)=>`Missatge ${i+1} de Thanos (repte 5): ${q[0]}`);
+const QRTXT=['https://drive.google.com/file/d/1PKYwK5_RWvpnAxQJ-Fzn85aPNEPcpnSr/view?usp=drivesdk','https://drive.google.com/file/d/1d1VuAmfMoYj3MGqlngbiBi4hjravvmtc/view?usp=drivesdk','https://drive.google.com/file/d/1D3Q9BJIjQgaL5_BPBKE4oh4zfX6T8104/view?usp=drivesdk','https://drive.google.com/file/d/1slybURQsUH-1JnevjbvgL377Zh3ozTkc/view?usp=drivesdk','https://drive.google.com/file/d/1_rrkuSd_EEuqjjBFGRG9yLnxPymdmgAy/view?usp=drivesdk','https://drive.google.com/file/d/1dUyQaUCIvOGKcQOhIMYbI2BSLFIOL_qN/view?usp=drivesdk'];
 const qrBox=$('#qrs');
 try{
  if(typeof qrcode!=='function')throw 0;
- qrBox.innerHTML=QRTXT.map((t,i)=>{const q=qrcode(0,'M');q.addData(unescape(encodeURIComponent(t)),'Byte');q.make();return `<div class="qrc"><b>QR ${i+1}</b><img alt="Codi QR ${i+1}" src="${q.createDataURL(8,4)}"><small>${esc(t)}</small></div>`}).join('');
+ qrBox.innerHTML=QRTXT.map((t,i)=>{const q=qrcode(0,'M');q.addData(unescape(encodeURIComponent(t)),'Byte');q.make();return `<div class="qrc"><b>QR ${i+1}</b><img alt="Codi QR ${i+1}" src="${q.createDataURL(8,4)}"><small>${esc(QR[i][0])}<br><a href="${esc(t)}">Obri l'arxiu</a></small></div>`}).join('');
 }catch(e){
  $('#qrNote').hidden=false;
- qrBox.innerHTML=QRTXT.map((t,i)=>`<div class="qrc"><b>QR ${i+1}</b><small>${esc(t)}</small></div>`).join('');
+ qrBox.innerHTML=QRTXT.map((t,i)=>`<div class="qrc"><b>QR ${i+1}</b><small>${esc(QR[i][0])}<br><a href="${esc(t)}">Obri l'arxiu</a></small></div>`).join('');
 }
 
 /* ---------- RUTES ---------- */
